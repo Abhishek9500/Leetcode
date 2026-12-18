@@ -1,25 +1,15 @@
 class Solution {
 public:
     string makeFancyString(string s) {
-        string ans= "";
-        int count = 1;
-        for(int i=1;i<s.size();i++){
-            if(s[i] != s[i-1] && count>=2){
-                ans+=s[i-1];
-                ans+=s[i-1];
-                count= 1;
-            }
-            else if(s[i] != s[i-1] && count<2){
-                ans+=s[i-1];
-                count=1;
-            }
-            else count++;
-        }
-        if(count >= 2){
-            ans+=s[s.size()-1];
-            ans+=s[s.size()-1];
-        }else{
-            ans+=s[s.size()-1];
+        string ans = "";
+
+        for(int i=0;i<s.size();i++){
+            int n = ans.size();
+
+            if(n>=2 && ans[n-1] == s[i] && ans[n-2] == s[i]) continue;
+
+            ans+=s[i];
+
         }
         return ans;
     }
